@@ -1,4 +1,23 @@
 // Import database and model
+const { db, Music } = require('./setup');
+
+// Seed databse and Sequelize model
+async function seedDatabase() {
+    try {
+        await db.authenticate();
+        console.log('Connection to database for seeding.');
+
+        // Use bulkCreate to insert multiple records
+        await Music.bulkCreate(sampleTracks);
+        console.log('Sample tracks inserted successfully.');
+
+        await db.close();
+    } catch (error) {
+        console.error('Error seeding database:', error);
+    }
+  }
+
+seedDatabase();
 
 // Seed data
 const sampleTracks = [
